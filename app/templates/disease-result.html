@@ -1,14 +1,11 @@
-
-{% extends 'layout.html' %} {% block body %}
-
-
-<div class="container py-2 mx-auto my-50 h-10 " style="margin: 9rem;">
-  <div class="row">
-      <div class="col-sm py-2 py-md-3">
-          <div class="card card-body" style="justify-content: center; background-color:blanchedalmond">
-            <p class="text-center" style="color: black; font-size: 22px;">{{ prediction }}</p>
-          </div>
-      </div>
+{% extends 'layout.html' %}
+{% block body %}
+<div class="wrap"><div class="result">
+  <h1>What we found</h1>
+  <div class="panel prose">{{ prediction }}</div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('disease_prediction') }}">Check another leaf</a>
+    <a class="btn plain" href="{{ url_for('home') }}">Back to home</a>
   </div>
-</div>
+</div></div>
 {% endblock %}

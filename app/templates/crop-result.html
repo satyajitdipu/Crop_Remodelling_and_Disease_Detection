@@ -1,19 +1,13 @@
-{% extends 'layout.html' %} {% block body %}
-
-<style>
-  .mt-0 {
-  margin-top: 50 !important;
-}
-</style>
-
-
-<div class="container py-2 mx-auto my-50 h-10 " style="margin: 12rem;">
-  <div class="row">
-      <div class="col-sm py-2 py-md-3">
-          <div class="card card-body" style="justify-content: center;">
-               <h1 class="text-center"><b>You should grow <i>{{ prediction }} </i>in your farm</b></h1>
-          </div>
-      </div>
+{% extends 'layout.html' %}
+{% block body %}
+<div class="wrap"><div class="result">
+  <div class="pick" style="background-image:url('{{ url_for('static', filename='images/field-rows.jpg') }}')">
+    <h1>Your recommended crop <b>{{ prediction }}</b></h1>
+    <p>Based on your soil values, rainfall and the current weather in your city.</p>
   </div>
-</div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('fertilizer_recommendation') }}">Get fertilizer advice</a>
+    <a class="btn plain" href="{{ url_for('crop_recommend') }}">Try other values</a>
+  </div>
+</div></div>
 {% endblock %}

@@ -1,0 +1,8 @@
+<fieldset>
+  <legend>Soil nutrients</legend>
+  <div class="grid">
+    {% for id, name, label in [('Nitrogen','nitrogen','Nitrogen (N)'),('Phosphorous','phosphorous','Phosphorus (P)'),('Pottasium','pottasium','Potassium (K)')] %}
+    <div class="field"><label for="{{ id }}">{{ label }}</label><input type="number" min="0" step="1" id="{{ id }}" name="{{ name }}" placeholder="e.g. 50" required></div>
+    {% endfor %}
+  </div>
+</fieldset>
