@@ -23,6 +23,7 @@ Final year project by **[Satyajit Sahoo](https://github.com/satyajitdipu)**
 - [Screenshots](#screenshots)
 - [How it works](#how-it-works)
 - [Model results](#model-results)
+- [My improvements](#my-improvements)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [Using the app](#using-the-app)
@@ -79,6 +80,39 @@ Crop recommendation accuracy on the test split, as recorded in [`Crop_Recommenda
 | SVM | 98.2% |
 | Logistic Regression | 95.9% |
 | Decision Tree | 91.1% |
+
+## My improvements
+
+Changes made in this project on top of the original open-source work:
+
+**Analysis**
+
+- Added six derived parameters: total NPK, N:P ratio, N:K ratio, temperature-humidity index, vapour pressure deficit and pH deviation
+- Compared the original and extended parameters with repeated stratified cross-validation
+- Tuned the Random Forest with a randomized search over six hyperparameters
+- Added balanced accuracy, macro precision, recall and F1, Cohen's kappa, MCC, log loss, a confusion matrix and permutation importance
+- Retrained the crop recommendation models
+
+| Model | Original parameters (7) | Extended parameters (13) |
+| --- | ---: | ---: |
+| Random Forest | 99.50% | 99.50% |
+| Naive Bayes | 99.50% | 99.11% |
+| SVM | 98.14% | 97.68% |
+| Logistic Regression | 96.80% | 97.30% |
+
+*Mean accuracy over 5-fold cross-validation repeated 3 times, so these differ from the single-split results above. The derived parameters helped Logistic Regression and did not change Random Forest, so the website keeps the original seven.*
+
+**Website**
+
+- Redesigned every page with a responsive layout that works on phones
+- Added drag-and-drop leaf upload with an image preview
+- Reduced image sizes and removed Bootstrap and jQuery from the pages
+
+**Fixes**
+
+- Corrected a disease label that stopped Tomato Target Spot results from showing
+- Prevented the fertilizer form from being submitted without a crop
+- Added a missing `redirect` import
 
 ## Tech stack
 
