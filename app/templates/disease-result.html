@@ -1,7 +1,19 @@
 {% extends 'layout.html' %}
+{% from '_bar.html' import bar %}
 {% block body %}
 <div class="wrap"><div class="result">
   <h1>What we found</h1>
+  {% if result.uncertain %}<p class="notice"><b>Low confidence.</b> Try a closer photo of one leaf in good light, and treat this result as a guess.</p>{% endif %}
+  <div class="panel split">
+    <section>
+      <h2>Most likely</h2>
+      {% for item in result.top %}{{ bar(item.name, item.percent) }}{% endfor %}
+    </section>
+    <figure>
+      <img src="{{ result.heatmap }}" alt="Leaf photo with the areas that influenced the result highlighted">
+      <figcaption>Brighter areas influenced the result most.</figcaption>
+    </figure>
+  </div>
   <div class="panel prose">{{ prediction }}</div>
   <div class="actions">
     <a class="btn" href="{{ url_for('disease_prediction') }}">Check another leaf</a>

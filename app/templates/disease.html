@@ -7,6 +7,7 @@
     <img src="{{ url_for('static', filename='images/leaves.jpg') }}" alt="Green maize leaves at sunrise">
   </div>
   <form class="panel" method="post" enctype="multipart/form-data">
+    {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
     <div class="drop" id="drop">
       <div>
         <img id="output-image" alt="Preview of the selected leaf" hidden>

@@ -1,34 +1,33 @@
 fertilizer_dic = {
-        'NHigh': """The N value of soil is high and might give rise to weeds.
+        'NHigh': """The N value of your soil is high and might give rise to weeds.
         <br/> Please consider the following suggestions:
 
-        <br/><br/> 1. <i> Manure </i> – adding manure is one of the simplest ways to amend your soil with nitrogen. Be careful as there are various types of manures with varying degrees of nitrogen.
+        <br/><br/> 1. <i>Add sawdust or fine woodchips to your soil</i> – their carbon helps tie up excess nitrogen.
 
-        <br/> 2. <i>Coffee grinds </i> – use your morning addiction to feed your gardening habit! Coffee grinds are considered a green compost material which is rich in nitrogen. Once the grounds break down, your soil will be fed with delicious, delicious nitrogen. An added benefit to including coffee grounds to your soil is while it will compost, it will also help provide increased drainage to your soil.
+        <br/>2. <i>Plant heavy nitrogen feeding plants</i> – tomatoes, corn, broccoli, cabbage and spinach use a lot of nitrogen.
 
-        <br/>3. <i>Plant nitrogen fixing plants</i> – planting vegetables that are in Fabaceae family like peas, beans and soybeans have the ability to increase nitrogen in your soil
+        <br/>3. <i>Avoid adding nitrogen</i> – hold back on manure and nitrogen fertilizers, and use NPK fertilizers with a low N value.
 
-        <br/>4. Plant ‘green manure’ crops like cabbage, corn and brocolli
+        <br/>4. <i>Avoid planting nitrogen fixing plants</i> such as peas and beans until the level drops.
 
-        <br/>5. <i>Use mulch (wet grass) while growing crops</i> - Mulch can also include sawdust and scrap soft woods""",
+        <br/>5. <i>Do nothing</i> – if you already have plants producing lots of foliage, let them keep absorbing the nitrogen before your next crop.""",
 
         'Nlow': """The N value of your soil is low.
         <br/> Please consider the following suggestions:
-        <br/><br/> 1. <i>Add sawdust or fine woodchips to your soil</i> – the carbon in the sawdust/woodchips love nitrogen and will help absorb and soak up and excess nitrogen.
 
-        <br/>2. <i>Plant heavy nitrogen feeding plants</i> – tomatoes, corn, broccoli, cabbage and spinach are examples of plants that thrive off nitrogen and will suck the nitrogen dry.
+        <br/><br/> 1. <i>Manure</i> – one of the simplest ways to add nitrogen. Different manures contain different amounts.
 
-        <br/>3. <i>Water</i> – soaking your soil with water will help leach the nitrogen deeper into your soil, effectively leaving less for your plants to use.
+        <br/>2. <i>Coffee grounds</i> – a green compost material rich in nitrogen that also improves drainage.
 
-        <br/>4. <i>Sugar</i> – In limited studies, it was shown that adding sugar to your soil can help potentially reduce the amount of nitrogen is your soil. Sugar is partially composed of carbon, an element which attracts and soaks up the nitrogen in the soil. This is similar concept to adding sawdust/woodchips which are high in carbon content.
+        <br/>3. <i>Plant nitrogen fixing plants</i> – peas, beans and soybeans increase nitrogen in your soil.
 
-        <br/>5. Add composted manure to the soil.
+        <br/>4. <i>Plant green manure crops</i> and turn them into the soil before planting.
 
-        <br/>6. Plant Nitrogen fixing plants like peas or beans.
+        <br/>5. <i>Use grass clippings as mulch</i> while growing crops.
 
-        <br/>7. <i>Use NPK fertilizers with high N value.
+        <br/>6. <i>Add composted manure</i> to the soil.
 
-        <br/>8. <i>Do nothing</i> – It may seem counter-intuitive, but if you already have plants that are producing lots of foliage, it may be best to let them continue to absorb all the nitrogen to amend the soil for your next crops.""",
+        <br/>7. <i>Use NPK fertilizers with a high N value.</i>""",
 
         'PHigh': """The P value of your soil is high.
         <br/> Please consider the following suggestions:

@@ -1,1 +1,4 @@
-weather_api_key = "9d7cde1f6d07ec55650544be1631307e"
+import os
+
+# Get a free key at https://openweathermap.org/api
+weather_api_key = os.environ.get("OPENWEATHER_API_KEY", "")

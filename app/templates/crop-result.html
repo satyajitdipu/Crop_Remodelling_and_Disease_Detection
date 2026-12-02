@@ -1,9 +1,22 @@
 {% extends 'layout.html' %}
+{% from '_bar.html' import bar %}
 {% block body %}
 <div class="wrap"><div class="result">
   <div class="pick" style="background-image:url('{{ url_for('static', filename='images/field-rows.jpg') }}')">
     <h1>Your recommended crop <b>{{ prediction }}</b></h1>
     <p>Based on your soil values, rainfall and the current weather in your city.</p>
+  </div>
+  <div class="panel split">
+    <section>
+      <h2>Best matches</h2>
+      {% for item in top %}{{ bar(item.name|capitalize, item.percent) }}{% endfor %}
+    </section>
+    <section>
+      <h2>Why this crop</h2>
+      <ul class="reasons">
+        {% for r in reasons %}<li><b>{{ r.name }}: {{ '%g'|format(r.value) }}</b> {{ 'supports' if r.supports else 'counts against' }} this crop by {{ '%.1f'|format(r.points) }} points</li>{% endfor %}
+      </ul>
+    </section>
   </div>
   <div class="actions">
     <a class="btn" href="{{ url_for('fertilizer_recommendation') }}">Get fertilizer advice</a>

@@ -1,0 +1,3 @@
+{% macro bar(name, percent) %}
+<div class="bar"><span>{{ name }}</span><span>{{ '%.1f'|format(percent) }}%</span><i><u style="width:{{ '%.1f'|format(percent) }}%"></u></i></div>
+{% endmacro %}

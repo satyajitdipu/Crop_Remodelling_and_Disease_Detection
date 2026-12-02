@@ -1,8 +1,8 @@
 {% extends 'layout.html' %}
 {% block body %}
 <div class="wrap"><div class="result">
-  <h1>We couldn't find weather for that city</h1>
-  <div class="panel">The weather service doesn't recognise it. Go back and choose a larger city nearby.</div>
+  <h1>We couldn't get the weather for that city</h1>
+  <div class="panel">The city may not be recognised, or the weather service may be unavailable. Try a larger city nearby, or try again shortly.</div>
   <div class="actions"><a class="btn" href="{{ url_for('crop_recommend') }}">Choose another city</a></div>
 </div></div>
 {% endblock %}

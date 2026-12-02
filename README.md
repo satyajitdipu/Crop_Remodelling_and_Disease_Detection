@@ -4,10 +4,10 @@
 
 **Crop recommendation, fertilizer advice and plant disease detection using machine learning**
 
-![Python](https://img.shields.io/badge/Python-3.6-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-1.1-000000?logo=flask&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-1.7-EE4C2C?logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-0.23-F7931E?logo=scikitlearn&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.2-000000?logo=flask&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-1.13-EE4C2C?logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.2-F7931E?logo=scikitlearn&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL%20v3-blue)
 
 Final year project by **[Satyajit Sahoo](https://github.com/satyajitdipu)**
@@ -27,8 +27,10 @@ Final year project by **[Satyajit Sahoo](https://github.com/satyajitdipu)**
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
 - [Using the app](#using-the-app)
+- [Running the tests](#running-the-tests)
 - [Project structure](#project-structure)
 - [Datasets and notebooks](#datasets-and-notebooks)
+- [References](#references)
 - [Future work](#future-work)
 - [License](#license)
 
@@ -74,12 +76,12 @@ Crop recommendation accuracy on the test split, as recorded in [`Crop_Recommenda
 
 | Model | Accuracy |
 | --- | ---: |
-| XGBoost | 99.5% |
 | Random Forest | 99.1% |
 | Naive Bayes | 99.1% |
-| SVM | 98.2% |
-| Logistic Regression | 95.9% |
-| Decision Tree | 91.1% |
+| XGBoost | 98.6% |
+| SVM | 98.4% |
+| Logistic Regression | 94.1% |
+| Decision Tree | 90.9% |
 
 ## My improvements
 
@@ -91,25 +93,50 @@ Changes made in this project on top of the original open-source work:
 - Compared the original and extended parameters with repeated stratified cross-validation
 - Tuned the Random Forest with a randomized search over six hyperparameters
 - Added balanced accuracy, macro precision, recall and F1, Cohen's kappa, MCC, log loss, a confusion matrix and permutation importance
-- Retrained the crop recommendation models
+- Compared LightGBM (99.23%) and CatBoost (99.38%) with Random Forest (99.50%) over 5 folds
+- Retrained the crop recommendation models and added SHAP explanations
 
 | Model | Original parameters (7) | Extended parameters (13) |
 | --- | ---: | ---: |
 | Random Forest | 99.50% | 99.50% |
 | Naive Bayes | 99.50% | 99.11% |
 | SVM | 98.14% | 97.68% |
-| Logistic Regression | 96.80% | 97.30% |
+| Logistic Regression | 96.80% | 97.33% |
 
 *Mean accuracy over 5-fold cross-validation repeated 3 times, so these differ from the single-split results above. The derived parameters helped Logistic Regression and did not change Random Forest, so the website keeps the original seven.*
+
+**Disease dataset**
+
+- Found that 9,008 of the 14,651 source photos in the supplied `valid` folder also appear in `train` as flipped, rotated or recoloured copies, which inflates accuracy
+- Rebuilt the splits by source photo in [`disease_data.py`](notebooks/disease_data.py), with no source shared between them:
+
+| Split | Images | Purpose |
+| --- | ---: | --- |
+| Train | 55,896 | Training |
+| Selection | 4,003 | Early stopping and confidence threshold |
+| Test | 4,003 | Final check on all 38 classes |
+| Clean | 5,643 | `valid` photos whose source is absent from `train`, covering 30 classes |
+
+- Wrote an EfficientNetV2-S transfer learning pipeline that replaces the website's ResNet9 only if it scores higher on the clean set. *Training is in progress, so no result is reported yet.*
 
 **Website**
 
 - Redesigned every page with a responsive layout that works on phones
+- Shows the top three crops with the reasons for the choice, and the top three diseases with a Grad-CAM heatmap and low-confidence warning
 - Added drag-and-drop leaf upload with an image preview
 - Reduced image sizes and removed Bootstrap and jQuery from the pages
 
+**Reliability**
+
+- Moved from Python 3.6 to Python 3.10 with pinned package versions available by December 2022
+- Added 23 automated tests covering pages, weather errors, fertilizer advice and image uploads
+- Moved the weather API key out of the code and into an environment variable
+
 **Fixes**
 
+- Corrected the nitrogen advice, which was the wrong way round
+- Stopped the Logistic Regression model overwriting the Decision Tree file
+- Handled weather and image upload errors with clear messages
 - Corrected a disease label that stopped Tomato Target Spot results from showing
 - Prevented the fertilizer form from being submitted without a crop
 - Added a missing `redirect` import
@@ -120,7 +147,7 @@ Changes made in this project on top of the original open-source work:
 | --- | --- |
 | Frontend | HTML, CSS, JavaScript, Jinja2 |
 | Backend | Python, Flask |
-| Machine learning | scikit-learn, XGBoost |
+| Machine learning | scikit-learn, XGBoost, LightGBM, CatBoost, SHAP |
 | Deep learning | PyTorch, torchvision |
 | Data | NumPy, pandas, Matplotlib, seaborn |
 | Weather | OpenWeatherMap API |
@@ -139,19 +166,25 @@ You need [Git](https://git-scm.com/download) and [Anaconda](https://www.anaconda
 2. Create the environment and install the dependencies:
 
    ```bash
-   conda create -n crop-advisor python=3.6.12
+   conda create -n crop-advisor python=3.10
    conda activate crop-advisor
-   pip install -r requirements.txt -f https://download.pytorch.org/whl/torch_stable.html
+   pip install -r requirements.txt
    ```
 
-3. Start the app:
+3. Set a free [OpenWeatherMap](https://openweathermap.org/api) key, then open a new terminal and activate the environment again (Windows):
+
+   ```bash
+   setx OPENWEATHER_API_KEY "your-key"
+   ```
+
+4. Start the app:
 
    ```bash
    cd app
    python app.py
    ```
 
-4. Open the local URL printed in the terminal.
+5. Open the local URL printed in the terminal.
 
 ## Using the app
 
@@ -166,6 +199,14 @@ Apple, blueberry, cherry, corn, grape, orange, peach, bell pepper, potato, raspb
 
 </details>
 
+## Running the tests
+
+From the project folder, with the environment active:
+
+```bash
+python -m pytest tests
+```
+
 ## Project structure
 
 ```text
@@ -174,12 +215,13 @@ Apple, blueberry, cherry, corn, grape, orange, peach, bell pepper, potato, raspb
 │   ├── models/        Trained models loaded by the app
 │   ├── static/        CSS, scripts and images
 │   ├── templates/     HTML pages
-│   └── utils/         ResNet9 model and advice text
+│   └── utils/         Models, Grad-CAM and SHAP code, advice text
 ├── Data-raw/          Original datasets
 ├── Data-processed/    Cleaned datasets used for training
 ├── models/            Models saved by the notebooks
 ├── notebooks/         Data preparation and training
-└── screenshots/       Images used in this README
+├── screenshots/       Images used in this README
+└── tests/             Automated tests
 ```
 
 ## Datasets and notebooks
@@ -192,10 +234,16 @@ Apple, blueberry, cherry, corn, grape, orange, peach, bell pepper, potato, raspb
 
 This project's own copies of the notebooks are in [`notebooks/`](notebooks).
 
+## References
+
+1. *Explainable vision transformer enabled convolutional neural network for plant disease identification: PlantXViT*, 2022. [arXiv:2207.07919](https://arxiv.org/pdf/2207.07919). Uses Grad-CAM to explain plant disease predictions.
+2. *A deep learning based approach for automated plant disease classification using vision transformer*, 2022. [PMC9262884](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9262884/)
+3. *Artificial Intelligence-Based Drone System for Multiclass Plant Disease Detection Using an Improved Efficient Convolutional Neural Network*, 2022. [PMC9218756](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9218756/)
+
 ## Future work
 
 - Collect more crop data to improve the recommendations
-- Add more plant images to make disease detection more robust
+- Test disease detection on field photos, since the dataset uses controlled backgrounds
 - Move notebook code into reusable modules
 
 ## License

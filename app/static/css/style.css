@@ -112,6 +112,19 @@ legend{font:700 1.3rem var(--display);padding:0;margin-bottom:16px}
 .prose i{font-weight:600;font-style:normal;color:var(--leaf-dark)}
 .result .actions{margin-top:28px}
 
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;margin:22px 0}
+.split h2{margin:0 0 16px}
+.split figure{margin:0}
+.split figure img{width:100%;border-radius:14px}
+figcaption{margin-top:8px;color:var(--muted);font-size:.95rem}
+.bar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:14px;font-weight:500}
+.bar i{grid-column:span 2;height:8px;border-radius:4px;background:#e1e9e4;overflow:hidden}
+.bar u{display:block;height:100%;border-radius:4px;background:var(--leaf)}
+.reasons{margin:0;padding:0;list-style:none}
+.reasons li{padding:10px 0;border-top:1px solid var(--line)}
+.reasons li:first-child{border:0;padding-top:0}
+.notice{margin:0 0 22px;padding:14px 18px;border-radius:12px;background:#fff3d6;color:#4a3400}
+
 footer{background:var(--night);color:#c6d9d7;font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:28px}
 footer a{color:#fff}

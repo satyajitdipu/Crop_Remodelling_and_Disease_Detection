@@ -1,6 +1,7 @@
 # Importing essential libraries and modules
 
-from flask import Flask, render_template, request, redirect, Markup
+from flask import Flask, render_template, request, redirect
+from markupsafe import Markup
 import numpy as np
 import pandas as pd
 from utils.disease import disease_dic
@@ -11,8 +12,9 @@ import pickle
 import io
 import torch
 from torchvision import transforms
-from PIL import Image
-from utils.model import ResNet9
+from PIL import Image, ImageOps, UnidentifiedImageError
+from utils.model import load_disease_model
+from utils.explain import CropExplainer, grad_cam, overlay
 # ==============================================================================================
 
 # -------------------------LOADING THE TRAINED MODELS -----------------------------------------------
@@ -58,14 +60,7 @@ disease_classes = ['Apple___Apple_scab',
                    'Tomato___Tomato_mosaic_virus',
                    'Tomato___healthy']
 
-import torch
-
-device = torch.device('cpu')
-disease_model_path = 'models/plant_disease_model.pth'
-disease_model = ResNet9(3, len(disease_classes))
-disease_model.load_state_dict(torch.load(disease_model_path, map_location=device))
-disease_model.eval()
-
+disease_model, disease_info = load_disease_model(disease_classes)
 
 
 # Loading crop recommendation model
@@ -73,6 +68,8 @@ disease_model.eval()
 crop_recommendation_model_path = 'models/RandomForest.pkl'
 crop_recommendation_model = pickle.load(
     open(crop_recommendation_model_path, 'rb'))
+crop_explainer = CropExplainer(crop_recommendation_model)
+CROP_INPUTS = ['Nitrogen', 'Phosphorus', 'Potassium', 'Temperature (°C)', 'Humidity (%)', 'Soil pH', 'Rainfall (mm)']
 
 
 # =========================================================================================
@@ -82,48 +79,49 @@ crop_recommendation_model = pickle.load(
 
 def weather_fetch(city_name):
     """
-    Fetch and returns the temperature and humidity of a city
+    Fetch the current weather of a city
     :params: city_name
-    :return: temperature, humidity
+    :return: (temperature in Celsius, humidity), or None if unavailable
     """
-    api_key = config.weather_api_key
-    base_url = "http://api.openweathermap.org/data/2.5/weather?"
-
-    complete_url = base_url + "appid=" + api_key + "&q=" + city_name
-    response = requests.get(complete_url)
-    x = response.json()
-
-    if x["cod"] != "404":
-        y = x["main"]
-
-        temperature = round((y["temp"] - 273.15), 2)
-        humidity = y["humidity"]
-        return temperature, humidity
-    else:
+    if not config.weather_api_key:
+        app.logger.error('OPENWEATHER_API_KEY is not set')
+        return None
+    try:
+        response = requests.get('https://api.openweathermap.org/data/2.5/weather',
+                                params={'appid': config.weather_api_key, 'q': city_name}, timeout=10)
+        if response.status_code != 200:
+            app.logger.warning('Weather service returned %s', response.status_code)
+            return None
+        main = response.json()['main']
+        return round(main['temp'] - 273.15, 2), main['humidity']
+    except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+        # Log the type only: the message can contain the URL and API key
+        app.logger.warning('Weather lookup failed: %s', type(error).__name__)
         return None
 
 
-def predict_image(img, model=disease_model):
+def predict_image(img):
     """
-    Transforms image to tensor and predicts disease label
-    :params: image
-    :return: prediction (string)
+    Predict the disease in a leaf image
+    :params: image bytes
+    :return: dict with the top 3 classes, a confidence flag and a Grad-CAM heatmap
     """
-    transform = transforms.Compose([
-        transforms.Resize(256),
-        transforms.ToTensor(),
-    ])
-    image = Image.open(io.BytesIO(img))
-    img_t = transform(image)
-    img_u = torch.unsqueeze(img_t, 0)
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(img))).convert('RGB')
+    size = disease_info['size']
+    steps = [transforms.Resize((size, size)), transforms.ToTensor()]
+    if disease_info['mean']:
+        steps.append(transforms.Normalize(disease_info['mean'], disease_info['std']))
+    inputs = transforms.Compose(steps)(image).unsqueeze(0)
 
-    # Get predictions from model
-    yb = model(img_u)
-    # Pick index with highest probability
-    _, preds = torch.max(yb, dim=1)
-    prediction = disease_classes[preds[0].item()]
-    # Retrieve the class label
-    return prediction
+    probabilities, cam = grad_cam(disease_model, disease_info['pool'], inputs)
+    best = probabilities.argsort()[::-1][:3]
+    return {
+        'label': disease_classes[best[0]],
+        'top': [{'name': disease_classes[i].replace('___', ': ').replace('_', ' '),
+                 'percent': float(probabilities[i]) * 100} for i in best],
+        'uncertain': bool(probabilities[best[0]] < disease_info['threshold']),
+        'heatmap': overlay(image, cam),
+    }
 
 # ===============================================================================================
 # ------------------------------------ FLASK APP -------------------------------------------------
@@ -182,17 +180,19 @@ def crop_prediction():
         # state = request.form.get("stt")
         city = request.form.get("city")
 
-        if weather_fetch(city) != None:
-            temperature, humidity = weather_fetch(city)
-            data = np.array([[N, P, K, temperature, humidity, ph, rainfall]])
-            my_prediction = crop_recommendation_model.predict(data)
-            final_prediction = my_prediction[0]
-
-            return render_template('crop-result.html', prediction=final_prediction, title=title)
-
-        else:
-
+        weather = weather_fetch(city)
+        if weather is None:
             return render_template('try_again.html', title=title)
+
+        temperature, humidity = weather
+        data = np.array([[N, P, K, temperature, humidity, ph, rainfall]])
+        probabilities = crop_recommendation_model.predict_proba(data)[0]
+        order = probabilities.argsort()[::-1][:3]
+        top = [{'name': crop_recommendation_model.classes_[i], 'percent': probabilities[i] * 100}
+               for i in order if probabilities[i] > 0]
+        reasons = crop_explainer.reasons(data, top[0]['name'], CROP_INPUTS)
+        return render_template('crop-result.html', prediction=top[0]['name'], top=top,
+                               reasons=reasons, title=title)
 
 # render fertilizer recommendation result page
 
@@ -252,14 +252,12 @@ def disease_prediction():
         if not file:
             return render_template('disease.html', title=title)
         try:
-            img = file.read()
-
-            prediction = predict_image(img)
-
-            prediction = Markup(str(disease_dic[prediction]))
-            return render_template('disease-result.html', prediction=prediction, title=title)
-        except:
-            pass
+            result = predict_image(file.read())
+        except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+            error = 'That file could not be read as an image. Choose a JPG or PNG photo.'
+            return render_template('disease.html', title=title, error=error), 400
+        advice = Markup(str(disease_dic[result['label']]))
+        return render_template('disease-result.html', prediction=advice, result=result, title=title)
     return render_template('disease.html', title=title)
 
 
