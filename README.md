@@ -113,5 +113,3 @@ This project is licensed under the [GNU GPL v3](LICENSE). If you use it, please 
 - Collect more plant images to make disease detection more robust
 - Move notebook code into reusable modules
 
-## Acknowledgements
-Based on [Harvestify](https://github.com/Gladiator07/Harvestify) by [Gladiator07](https://github.com/Gladiator07), licensed under GPL v3.
