@@ -246,6 +246,4 @@ This project's own copies of the notebooks are in [`notebooks/`](notebooks).
 - Test disease detection on field photos, since the dataset uses controlled backgrounds
 - Move notebook code into reusable modules
 
-## License
 
-Licensed under the [GNU GPL v3](LICENSE). If you use this project, please credit both this repository and the original work by [Gladiator07](https://github.com/Gladiator07).
