@@ -1,115 +1,169 @@
-# Crop Recommendation and Plant Disease Detection 🌿
-#### Final year project: an ML and DL based website which recommends the best crop to grow, suggests fertilizers and detects plant diseases from leaf images.
+<div align="center">
 
-## AUTHOR
-**Satyajit Sahoo** ([@satyajitdipu](https://github.com/satyajitdipu))
+# Smart Crop Advisor
 
-This final year project is based on the open-source [Harvestify](https://github.com/Gladiator07/Harvestify) project by [Gladiator07](https://github.com/Gladiator07). See [Acknowledgements](#acknowledgements).
+**Crop recommendation, fertilizer advice and plant disease detection using machine learning**
 
-## DISCLAIMER ⚠️
-This is a POC(Proof of concept) kind-of project. The data used here comes up with no guarantee from the creator. So, don't use it for making farming decisions. If you do so, the creator is not responsible for anything. However, this project presents the idea that how we can use ML/DL into precision farming if developed at large scale and with authentic and verified data.
+![Python](https://img.shields.io/badge/Python-3.6-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-1.1-000000?logo=flask&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-1.7-EE4C2C?logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-0.23-F7931E?logo=scikitlearn&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL%20v3-blue)
 
-## SCREENSHOTS 📸
-### Home
-![Home page](screenshots/home.jpg)
+Final year project by **[Satyajit Sahoo](https://github.com/satyajitdipu)**
 
-| Crop recommendation | Fertilizer suggestion |
-| --- | --- |
-| ![Crop recommendation form](screenshots/crop-recommendation.jpg) | ![Fertilizer suggestion form](screenshots/fertilizer.jpg) |
+<img src="screenshots/home.jpg" alt="Home page" width="800">
 
-| Disease detection | Disease result |
-| --- | --- |
+</div>
+
+## Contents
+
+- [About](#about)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [How it works](#how-it-works)
+- [Model results](#model-results)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Using the app](#using-the-app)
+- [Project structure](#project-structure)
+- [Datasets and notebooks](#datasets-and-notebooks)
+- [Future work](#future-work)
+- [License](#license)
+
+## About
+
+Farming supports a large part of India's population, and choosing the wrong crop, misjudging soil nutrients or missing a disease early can reduce a farmer's yield. This project brings three tools together in one website to support those decisions.
+
+> [!WARNING]
+> This is a proof of concept. The data has not been independently verified, so do not use the results for real farming decisions.
+
+## Features
+
+| Feature | You provide | You get |
+| --- | --- | --- |
+| **Crop recommendation** | N, P, K, pH, rainfall and city | The crop best suited to those conditions |
+| **Fertilizer advice** | N, P, K and the crop | The largest nutrient imbalance and how to correct it |
+| **Disease detection** | A leaf photo | The likely disease, its cause and treatment |
+
+## Screenshots
+
+| Crop recommendation | Fertilizer advice |
+| :---: | :---: |
+| ![Crop recommendation form](screenshots/crop-recommendation.jpg) | ![Fertilizer advice form](screenshots/fertilizer.jpg) |
+| **Disease detection** | **Disease result** |
 | ![Leaf photo upload form](screenshots/disease-detection.jpg) | ![Detected disease with cause and treatment](screenshots/disease-result.jpg) |
 
-## MOTIVATION 💪
-- Farming is one of the major sectors that influences a country’s economic growth. 
+## How it works
 
-- In country like India, majority of the population is dependent on agriculture for their livelihood. Many new technologies, such as Machine Learning and Deep Learning, are being implemented into agriculture so that it is easier for farmers to grow and maximize their yield. 
+```mermaid
+flowchart LR
+    A[Soil values and city] --> B[Weather API]
+    B --> C[Random Forest]
+    C --> D[Recommended crop]
+    E[Soil values and crop] --> F[Compare with reference values]
+    F --> G[Fertilizer advice]
+    H[Leaf photo] --> I[ResNet9]
+    I --> J[Disease and treatment]
+```
 
-- This project presents a website in which the following applications are implemented; Crop recommendation, Fertilizer recommendation and Plant disease prediction, respectively. 
+## Model results
 
-    - In the crop recommendation application, the user can provide the soil data from their side and the application will predict which crop should the user grow. 
-    
-    - For the fertilizer recommendation application, the user can input the soil data and the type of crop they are growing, and the application will predict what the soil lacks or has excess of and will recommend improvements. 
-    
-    - For the last application, that is the plant disease prediction application, the user can input an image of a diseased plant leaf, and the application will predict what disease it is and will also give a little background about the disease and suggestions to cure it.
+Crop recommendation accuracy on the test split, as recorded in [`Crop_Recommendation_Model.ipynb`](notebooks/Crop_Recommendation_Model.ipynb):
 
-## DATA SOURCE 📊
-- [Crop recommendation dataset ](https://www.kaggle.com/atharvaingle/crop-recommendation-dataset) (custom built dataset)
-- [Fertilizer suggestion dataset](https://github.com/Gladiator07/Harvestify/blob/master/Data-processed/fertilizer.csv) (custom built dataset)
-- [Disease detection dataset](https://www.kaggle.com/vipoooool/new-plant-diseases-dataset)
+| Model | Accuracy |
+| --- | ---: |
+| XGBoost | 99.5% |
+| Random Forest | 99.1% |
+| Naive Bayes | 99.1% |
+| SVM | 98.2% |
+| Logistic Regression | 95.9% |
+| Decision Tree | 91.1% |
 
-## Notebooks 📓
-The data preparation and model training notebooks are in [`notebooks/`](notebooks). The original author's versions are on Kaggle:
-- [Crop Recommendation](https://www.kaggle.com/atharvaingle/what-crop-to-grow)
-- [Disease Detection](https://www.kaggle.com/atharvaingle/plant-disease-classification-resnet-99-2)
+## Tech stack
 
-# Built with 🛠️
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/python/python.png"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/html/html.png"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/css/css.png"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png"></code>
-<code><img height="30" src="https://github.com/tomchen/stack-icons/raw/master/logos/bootstrap.svg"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/git/git.png"></code>
-<code><img height="30" src="https://symbols.getvecta.com/stencil_80/56_flask.3a79b5a056.jpg"></code>
-<code><img height="30" src="https://cdn.iconscout.com/icon/free/png-256/heroku-225989.png"></code>
+| Area | Tools |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript, Jinja2 |
+| Backend | Python, Flask |
+| Machine learning | scikit-learn, XGBoost |
+| Deep learning | PyTorch, torchvision |
+| Data | NumPy, pandas, Matplotlib, seaborn |
+| Weather | OpenWeatherMap API |
 
-<code><img height="30" src="https://raw.githubusercontent.com/numpy/numpy/7e7f4adab814b223f7f917369a72757cd28b10cb/branding/icons/numpylogo.svg"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/pandas-dev/pandas/761bceb77d44aa63b71dda43ca46e8fd4b9d7422/web/pandas/static/img/pandas.svg"></code>
-<code><img height="30" src="https://matplotlib.org/_static/logo2.svg"></code>
-<code><img height="30" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/1280px-Scikit_learn_logo_small.svg.png"></code>
-<code><img height="30" src="https://raw.githubusercontent.com/pytorch/pytorch/39fa0b5d0a3b966a50dcd90b26e6c36942705d6d/docs/source/_static/img/pytorch-logo-dark.svg"></code>
+## Getting started
 
+You need [Git](https://git-scm.com/download) and [Anaconda](https://www.anaconda.com/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
-## How to use 💻
-- Crop Recommendation system ==> enter the corresponding nutrient values of your soil, state and city. Note that, the N-P-K (Nitrogen-Phosphorous-Pottasium) values to be entered should be the ratio between them. Refer [this website](https://www.gardeningknowhow.com/garden-how-to/soil-fertilizers/fertilizer-numbers-npk.htm) for more information.
-Note: When you enter the city name, make sure to enter mostly common city names. Remote cities/towns may not be available in the [Weather API](https://openweathermap.org/) from where humidity, temperature data is fetched.
+1. Clone the repository:
 
-- Fertilizer suggestion system ==> Enter the nutrient contents of your soil and the crop you want to grow. The algorithm will tell which nutrient the soil has excess of or lacks. Accordingly, it will give suggestions for buying fertilizers.
+   ```bash
+   git clone https://github.com/satyajitdipu/Crop_Remodelling_and_Disease_Detection.git
+   cd Crop_Remodelling_and_Disease_Detection
+   ```
 
-- Disease Detection System ==> Upload an image of leaf of your plant. The algorithm will tell the crop type and whether it is diseased or healthy. If it is diseased, it will tell you the cause of the disease and suggest you how to prevent/cure the disease accordingly.
-Note that, for now it only supports following crops
+2. Create the environment and install the dependencies:
+
+   ```bash
+   conda create -n crop-advisor python=3.6.12
+   conda activate crop-advisor
+   pip install -r requirements.txt -f https://download.pytorch.org/whl/torch_stable.html
+   ```
+
+3. Start the app:
+
+   ```bash
+   cd app
+   python app.py
+   ```
+
+4. Open the local URL printed in the terminal.
+
+## Using the app
+
+- **Crop recommendation:** N, P and K should be entered as a [ratio](https://www.gardeningknowhow.com/garden-how-to/soil-fertilizers/fertilizer-numbers-npk.htm). Choose a well-known city, because small towns may be missing from the [weather service](https://openweathermap.org/).
+- **Fertilizer advice:** enter your soil nutrients and select the crop you want to grow.
+- **Disease detection:** upload a clear photo of a single leaf.
 
 <details>
-  <summary>Supported crops
-</summary>
+<summary><b>Plants supported by disease detection</b></summary>
 
-- Apple
-- Blueberry
-- Cherry
-- Corn
-- Grape
-- Pepper
-- Orange
-- Peach
-- Potato
-- Soybean
-- Strawberry
-- Tomato
-- Squash
-- Raspberry
+Apple, blueberry, cherry, corn, grape, orange, peach, bell pepper, potato, raspberry, soybean, squash, strawberry and tomato.
+
 </details>
 
-## How to run locally 🛠️
-Make sure you have [git](https://git-scm.com/download) and [Anaconda](https://www.anaconda.com/) or [miniconda](https://docs.conda.io/en/latest/miniconda.html) installed, then run:
-```
-git clone https://github.com/satyajitdipu/Crop_Remodelling_and_Disease_Detection.git
-cd Crop_Remodelling_and_Disease_Detection
-conda create -n harvestify python=3.6.12
-conda activate harvestify
-pip install -r requirements.txt -f https://download.pytorch.org/whl/torch_stable.html
-cd app
-python app.py
-```
-Open the localhost URL printed in the terminal.
+## Project structure
 
-## Usage ⚙️
-This project is licensed under the [GNU GPL v3](LICENSE). If you use it, please credit both this repository and the original Harvestify project.
+```text
+├── app/               Flask website and the models it uses
+│   ├── app.py         Routes and prediction code
+│   ├── models/        Trained models loaded by the app
+│   ├── static/        CSS, scripts and images
+│   ├── templates/     HTML pages
+│   └── utils/         ResNet9 model and advice text
+├── Data-raw/          Original datasets
+├── Data-processed/    Cleaned datasets used for training
+├── models/            Models saved by the notebooks
+├── notebooks/         Data preparation and training
+└── screenshots/       Images used in this README
+```
 
-## Further Improvements 📈
-- Clean up the CSS (currently split between files and inline styles)
-- Improve the frontend
-- Collect more crop data to make the recommendations more accurate
-- Collect more plant images to make disease detection more robust
+## Datasets and notebooks
+
+| Topic | Dataset | Original author's notebook |
+| --- | --- | --- |
+| Crop recommendation | [Kaggle](https://www.kaggle.com/atharvaingle/crop-recommendation-dataset) | [Kaggle](https://www.kaggle.com/atharvaingle/what-crop-to-grow) |
+| Fertilizer advice | [fertilizer.csv](Data-processed/fertilizer.csv) | Not applicable |
+| Disease detection | [Kaggle](https://www.kaggle.com/vipoooool/new-plant-diseases-dataset) | [Kaggle](https://www.kaggle.com/atharvaingle/plant-disease-classification-resnet-99-2) |
+
+This project's own copies of the notebooks are in [`notebooks/`](notebooks).
+
+## Future work
+
+- Collect more crop data to improve the recommendations
+- Add more plant images to make disease detection more robust
 - Move notebook code into reusable modules
 
+## License
+
+Licensed under the [GNU GPL v3](LICENSE). If you use this project, please credit both this repository and the original work by [Gladiator07](https://github.com/Gladiator07).
