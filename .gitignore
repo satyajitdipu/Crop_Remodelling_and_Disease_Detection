@@ -8,3 +8,8 @@ New Plant Diseases Dataset(Augmented)/
 Docs/
 .DS_Store
 .conda
+/archive/
+/archive.zip
+/miniconda.exe
+/notebooks/data/new-plant-diseases-dataset.zip
+/CLAUDE.md

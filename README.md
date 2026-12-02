@@ -1,7 +1,10 @@
-# HARVESTIFY 🌿
-#### A simple ML and DL based website which recommends the best crop to grow, fertilizers to use and the diseases caught by your crops.
+# Crop Recommendation and Plant Disease Detection 🌿
+#### Final year project: an ML and DL based website which recommends the best crop to grow, suggests fertilizers and detects plant diseases from leaf images.
 
-#### This project is featured on [Krish Naik's](https://www.youtube.com/channel/UCNU_lfiiWBdtULKOw6X0Dig) YouTube Channel => Check it out [here](https://www.youtube.com/watch?v=zJcSod-L-Ps)
+## AUTHOR
+**Satyajit Sahoo** ([@satyajitdipu](https://github.com/satyajitdipu))
+
+This final year project is based on the open-source [Harvestify](https://github.com/Gladiator07/Harvestify) project by [Gladiator07](https://github.com/Gladiator07). See [Acknowledgements](#acknowledgements).
 
 ## DISCLAIMER ⚠️
 This is a POC(Proof of concept) kind-of project. The data used here comes up with no guarantee from the creator. So, don't use it for making farming decisions. If you do so, the creator is not responsible for anything. However, this project presents the idea that how we can use ML/DL into precision farming if developed at large scale and with authentic and verified data.
@@ -11,7 +14,7 @@ This is a POC(Proof of concept) kind-of project. The data used here comes up wit
 
 - In country like India, majority of the population is dependent on agriculture for their livelihood. Many new technologies, such as Machine Learning and Deep Learning, are being implemented into agriculture so that it is easier for farmers to grow and maximize their yield. 
 
-- In this project, I present a website in which the following applications are implemented; Crop recommendation, Fertilizer recommendation and Plant disease prediction, respectively. 
+- This project presents a website in which the following applications are implemented; Crop recommendation, Fertilizer recommendation and Plant disease prediction, respectively. 
 
     - In the crop recommendation application, the user can provide the soil data from their side and the application will predict which crop should the user grow. 
     
@@ -25,7 +28,7 @@ This is a POC(Proof of concept) kind-of project. The data used here comes up wit
 - [Disease detection dataset](https://www.kaggle.com/vipoooool/new-plant-diseases-dataset)
 
 ## Notebooks 📓
-##### I have also published the corresponding code on Kaggle Notebooks.
+The data preparation and model training notebooks are in [`notebooks/`](notebooks). The original author's versions are on Kaggle:
 - [Crop Recommendation](https://www.kaggle.com/atharvaingle/what-crop-to-grow)
 - [Disease Detection](https://www.kaggle.com/atharvaingle/plant-disease-classification-resnet-99-2)
 
@@ -76,43 +79,27 @@ Note that, for now it only supports following crops
 </details>
 
 ## How to run locally 🛠️
-- Before the following steps make sure you have [git](https://git-scm.com/download), [Anaconda](https://www.anaconda.com/) or [miniconda](https://docs.conda.io/en/latest/miniconda.html) installed on your system
-- Clone the complete project with `git clone https://github.com/Gladiator07/Harvestify.git` or you can just download the code and unzip it
-- **Note:** The master branch doesn't have the updated code used for deployment, to download the updated code used for deployment you can use the following command
-  ```
-  ❯ git clone -b deploy https://github.com/Gladiator07/Harvestify.git 
-  ```
-- `deploy` branch has only the code required for deploying the app (rest of the code that was used for training the models, data preparation can be accessed on `master` branch)
-- It is highly recommended to clone the deploy branch for running the project locally (the further steps apply only if you have the deploy branch cloned)
-- Once the project is cloned, open anaconda prompt in the directory where the project was cloned and paste the following block
-  ```
-  conda create -n harvestify python=3.6.12
-  conda activate harvestify
-  pip install -r requirements.txt
-  ```
-- And finally run the project with
-  ```
-  python app.py
-  ```
-- Open the localhost url provided after running `app.py` and now you can use the project locally in your web browser.
-
-
-
-
+Make sure you have [git](https://git-scm.com/download) and [Anaconda](https://www.anaconda.com/) or [miniconda](https://docs.conda.io/en/latest/miniconda.html) installed, then run:
+```
+git clone https://github.com/satyajitdipu/Crop_Remodelling_and_Disease_Detection.git
+cd Crop_Remodelling_and_Disease_Detection
+conda create -n harvestify python=3.6.12
+conda activate harvestify
+pip install -r requirements.txt -f https://download.pytorch.org/whl/torch_stable.html
+cd app
+python app.py
+```
+Open the localhost URL printed in the terminal.
 
 ## Usage ⚙️
-You can use this project for further developing it and adding your work in it. If you use this project, kindly mention the original source of the project and mention the link of this repo in your report.
+This project is licensed under the [GNU GPL v3](LICENSE). If you use it, please credit both this repository and the original Harvestify project.
 
 ## Further Improvements 📈
-This was my first big project so there are lot of things to improve upon
+- Clean up the CSS (currently split between files and inline styles)
+- Improve the frontend
+- Collect more crop data to make the recommendations more accurate
+- Collect more plant images to make disease detection more robust
+- Move notebook code into reusable modules
 
-- CSS code is totally messed up :pensive: (some code in file and some inline)
-- Frontend can be made more nicer (PS: I suck at frontend development) :cry:	
-- More data can be collected manually via web scrapping to make the system more accurate :monocle_face:	
-- Additional plant images can be collected to make the disease detection part more robust and generalized :face_with_head_bandage:
-- Modularized code can be written instead of writing in Jupyter Notebooks (will follow this in upcoming projects)
-
-
-
-# harvestify
-# harvestify
+## Acknowledgements
+Based on [Harvestify](https://github.com/Gladiator07/Harvestify) by [Gladiator07](https://github.com/Gladiator07), licensed under GPL v3.
