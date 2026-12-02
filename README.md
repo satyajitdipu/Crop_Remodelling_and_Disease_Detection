@@ -9,6 +9,18 @@ This final year project is based on the open-source [Harvestify](https://github.
 ## DISCLAIMER ⚠️
 This is a POC(Proof of concept) kind-of project. The data used here comes up with no guarantee from the creator. So, don't use it for making farming decisions. If you do so, the creator is not responsible for anything. However, this project presents the idea that how we can use ML/DL into precision farming if developed at large scale and with authentic and verified data.
 
+## SCREENSHOTS 📸
+### Home
+![Home page](screenshots/home.jpg)
+
+| Crop recommendation | Fertilizer suggestion |
+| --- | --- |
+| ![Crop recommendation form](screenshots/crop-recommendation.jpg) | ![Fertilizer suggestion form](screenshots/fertilizer.jpg) |
+
+| Disease detection | Disease result |
+| --- | --- |
+| ![Leaf photo upload form](screenshots/disease-detection.jpg) | ![Detected disease with cause and treatment](screenshots/disease-result.jpg) |
+
 ## MOTIVATION 💪
 - Farming is one of the major sectors that influences a country’s economic growth. 
 
