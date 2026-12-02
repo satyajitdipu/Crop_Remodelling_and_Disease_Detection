@@ -112,3 +112,22 @@ Open the localhost URL printed in the terminal.
 - Collect more plant images to make disease detection more robust
 - Move notebook code into reusable modules
 
+## REFERENCES 📚
+**Base project**
+- [Gladiator07/Harvestify](https://github.com/Gladiator07/Harvestify): the original open-source project (GPL v3) that this project builds on
+
+**Papers**
+- He et al., *Deep Residual Learning for Image Recognition*, 2015. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385) (residual networks, the basis of ResNet9)
+- Hughes and Salathé, *An open access repository of images on plant health to enable the development of mobile disease diagnostics*, 2015. [arXiv:1511.08060](https://arxiv.org/abs/1511.08060) (PlantVillage)
+- Selvaraju et al., *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, 2016. [arXiv:1610.02391](https://arxiv.org/abs/1610.02391) (leaf heatmap)
+- Lundberg and Lee, *A Unified Approach to Interpreting Model Predictions*, 2017. [arXiv:1705.07874](https://arxiv.org/abs/1705.07874) (SHAP, crop explanations)
+- Breiman, *Random Forests*, 2001. [doi:10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324) (crop model)
+- *Explainable vision transformer enabled convolutional neural network for plant disease identification: PlantXViT*, 2022. [arXiv:2207.07919](https://arxiv.org/abs/2207.07919)
+- *A deep learning based approach for automated plant disease classification using vision transformer*, 2022. [PMC9262884](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9262884/)
+- *Artificial Intelligence-Based Drone System for Multiclass Plant Disease Detection Using an Improved Efficient Convolutional Neural Network*, 2022. [PMC9218756](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9218756/)
+
+**Tools and services**
+- [Flask](https://flask.palletsprojects.com/), [scikit-learn](https://scikit-learn.org/), [PyTorch](https://pytorch.org/), [SHAP](https://shap.readthedocs.io/)
+- [OpenWeatherMap API](https://openweathermap.org/api) (temperature and humidity)
+
+Datasets are listed under [Data source](#data-source-).
